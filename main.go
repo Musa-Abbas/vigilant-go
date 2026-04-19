@@ -55,10 +55,10 @@ func worker(ports chan int, wg *sync.WaitGroup) {
 }
 
 func main() {
-	ports := make(chan int, 100) // The conveyor belt
-	var wg sync.WaitGroup        // The counter to track finished work
+	ports := make(chan int, 100)
+	var wg sync.WaitGroup // The counter to track finished work
 
-	// 1. Start 100 workers (The "Scaling" UpGuard likes to see)
+	// 1. Start 100 workers
 	for i := 0; i < 100; i++ {
 		go worker(ports, &wg)
 	}
